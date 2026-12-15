@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="ahdata" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a8a5e"/>
+    </marker>
+    <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1040" fill="#fff"/>
+
+  <text x="40" y="50" font-size="28">Phase 2, zero copy: an LMCache server on the target as the KV frontend</text>
+
+  <!-- GPU node -->
+  <rect x="40" y="80" width="600" height="700" rx="14" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="62" y="112" font-size="20" font-weight="bold">GPU node (N per pod)</text>
+
+  <rect x="70" y="135" width="540" height="60" rx="10" fill="#DCEAF7" stroke="#000" stroke-width="1"/>
+  <text x="340" y="171" font-size="18" text-anchor="middle">GPU HBM (G1)</text>
+
+  <rect x="70" y="225" width="540" height="75" rx="10" fill="#DCEAF7" stroke="#000" stroke-width="1"/>
+  <text x="340" y="256" font-size="18" text-anchor="middle">Host DRAM L1 (G2)</text>
+  <text x="340" y="282" font-size="15" text-anchor="middle">shared memory, one region, one MR</text>
+
+  <rect x="70" y="330" width="540" height="200" rx="10" fill="#FCEFD2" stroke="#000" stroke-width="1"/>
+  <text x="90" y="357" font-size="18" font-weight="bold">LMCache MP server</text>
+  <rect x="95" y="370" width="490" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="340" y="396" font-size="16" text-anchor="middle">P2P L2 adapter: lookup, load, store</text>
+  <rect x="95" y="420" width="490" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="340" y="446" font-size="16" text-anchor="middle">Transfer channel: mooncake_te</text>
+  <rect x="95" y="470" width="490" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="340" y="496" font-size="16" text-anchor="middle">Mooncake Transfer Engine (pip wheel, no SDK)</text>
+
+  <rect x="70" y="630" width="540" height="70" rx="10" fill="#DDEFE0" stroke="#000" stroke-width="1"/>
+  <text x="340" y="660" font-size="18" text-anchor="middle">MMG-400 IPU</text>
+  <text x="340" y="685" font-size="15" text-anchor="middle">Falcon NIC, transport only</text>
+
+  <line x1="340" y1="195" x2="340" y2="225" stroke="#1a8a5e" stroke-width="2.4" stroke-dasharray="7 5" marker-start="url(#ahdata)" marker-end="url(#ahdata)"/>
+  <line x1="340" y1="530" x2="340" y2="630" stroke="#666" stroke-width="1.4" marker-end="url(#ahg)"/>
+  <text x="350" y="585" font-size="14" fill="#444">posts WRs</text>
+  <line x1="56" y1="300" x2="56" y2="630" stroke="#1a8a5e" stroke-width="2.4" stroke-dasharray="7 5" marker-start="url(#ahdata)" marker-end="url(#ahdata)"/>
+  <text x="50" y="465" font-size="14" text-anchor="middle" transform="rotate(-90 50 465)">NIC DMA from/to L1</text>
+
+  <!-- Storage node -->
+  <rect x="960" y="80" width="600" height="700" rx="14" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="982" y="112" font-size="20" font-weight="bold">KV cache storage node (target Xeon)</text>
+
+  <rect x="985" y="125" width="365" height="185" rx="10" fill="#FCEFD2" stroke="#000" stroke-width="1"/>
+  <text x="1000" y="150" font-size="17" font-weight="bold">LMCache MP server (headless)</text>
+  <rect x="1000" y="162" width="335" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="1167" y="187" font-size="14" text-anchor="middle">P2P controller: lookup, lock, reserve, commit</text>
+  <rect x="1000" y="210" width="335" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="1167" y="235" font-size="14" text-anchor="middle">Storage manager: key index, L1 eviction</text>
+  <rect x="1000" y="258" width="335" height="40" rx="8" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="1167" y="283" font-size="14" text-anchor="middle">L2 adapter: raw_block (key to LBA) or blkd</text>
+
+  <rect x="1365" y="125" width="170" height="185" rx="10" fill="#FCEFD2" stroke="#000" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="1450" y="160" font-size="16" text-anchor="middle" font-weight="bold">blkd (option)</text>
+  <text x="1450" y="190" font-size="14" text-anchor="middle">LBA to drive extent</text>
+  <text x="1450" y="214" font-size="14" text-anchor="middle">separate process,</text>
+  <text x="1450" y="236" font-size="14" text-anchor="middle">gets the pool memfd</text>
+  <text x="1450" y="258" font-size="14" text-anchor="middle">over IPC</text>
+  <line x1="1335" y1="278" x2="1365" y2="278" stroke="#666" stroke-width="1.4" marker-end="url(#ahg)"/>
+
+  <rect x="985" y="360" width="550" height="80" rx="10" fill="#DDF3EA" stroke="#000" stroke-width="1"/>
+  <text x="1260" y="393" font-size="18" text-anchor="middle">Shared buffer pool = target L1</text>
+  <text x="1260" y="420" font-size="15" text-anchor="middle">shared-memory region, one MR; RDMA and NVMe DMA use the same pages</text>
+  <line x1="1167" y1="310" x2="1167" y2="360" stroke="#888" stroke-width="1.2" stroke-dasharray="2 4"/>
+  <line x1="1450" y1="310" x2="1450" y2="360" stroke="#888" stroke-width="1.2" stroke-dasharray="2 4"/>
+
+  <rect x="1270" y="500" width="265" height="70" rx="10" fill="#DCEAF7" stroke="#000" stroke-width="1"/>
+  <text x="1402" y="530" font-size="18" text-anchor="middle">16x Gen5 NVMe</text>
+  <text x="1402" y="554" font-size="14" text-anchor="middle">O_DIRECT, io_uring or SPDK</text>
+  <line x1="1402" y1="440" x2="1402" y2="500" stroke="#1a8a5e" stroke-width="2.4" stroke-dasharray="7 5" marker-start="url(#ahdata)" marker-end="url(#ahdata)"/>
+  <path d="M1535,200 H1549 V535 H1537" fill="none" stroke="#666" stroke-width="1.4" marker-end="url(#ahg)"/>
+
+  <rect x="985" y="630" width="550" height="70" rx="10" fill="#DDEFE0" stroke="#000" stroke-width="1"/>
+  <text x="1260" y="660" font-size="18" text-anchor="middle">4x MMG-400 IPU</text>
+  <text x="1260" y="685" font-size="15" text-anchor="middle">Falcon NIC, transport only</text>
+  <line x1="1100" y1="440" x2="1100" y2="630" stroke="#1a8a5e" stroke-width="2.4" stroke-dasharray="7 5" marker-start="url(#ahdata)" marker-end="url(#ahdata)"/>
+  <text x="1110" y="540" font-size="14">NIC DMA</text>
+
+  <!-- Fabric -->
+  <line x1="610" y1="665" x2="985" y2="665" stroke="#1a8a5e" stroke-width="2.4" stroke-dasharray="7 5" marker-start="url(#ahdata)" marker-end="url(#ahdata)"/>
+  <text x="797" y="648" font-size="15" text-anchor="middle">one-sided RDMA from the GPU node</text>
+  <text x="797" y="695" font-size="15" text-anchor="middle">PUT: WRITE into a reserved target slot</text>
+  <text x="797" y="719" font-size="15" text-anchor="middle">GET: READ from a locked target slot</text>
+  <rect x="670" y="740" width="256" height="26" rx="6" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="798" y="758" font-size="14" text-anchor="middle">Front-end Ethernet, Falcon RDMA</text>
+
+  <line x1="585" y1="390" x2="1000" y2="182" stroke="#666" stroke-width="1.4" marker-start="url(#ahg)" marker-end="url(#ahg)"/>
+  <text x="780" y="276" font-size="15" text-anchor="middle" fill="#444" transform="rotate(-26.6 780 276)">P2P RPCs over gRPC (TCP on the fabric IP)</text>
+
+  <!-- Legend -->
+  <line x1="60" y1="805" x2="110" y2="805" stroke="#666" stroke-width="1.4"/>
+  <text x="120" y="810" font-size="15">Descriptors and control</text>
+  <line x1="330" y1="805" x2="380" y2="805" stroke="#1a8a5e" stroke-width="2.4" stroke-dasharray="7 5"/>
+  <text x="390" y="810" font-size="15">Data, moved by DMA only</text>
+  <line x1="610" y1="805" x2="660" y2="805" stroke="#888" stroke-width="1.2" stroke-dasharray="2 4"/>
+  <text x="670" y="810" font-size="15">Pool mapping</text>
+  <rect x="820" y="795" width="40" height="20" rx="4" fill="#fff" stroke="#000" stroke-dasharray="6 4"/>
+  <text x="870" y="810" font-size="15">Not built</text>
+
+  <!-- Bottom panel -->
+  <rect x="40" y="835" width="1520" height="190" fill="#fff" stroke="#000" stroke-width="1"/>
+  <line x1="800" y1="835" x2="800" y2="1025" stroke="#000" stroke-width="1"/>
+  <text x="60" y="864" font-size="18" font-weight="bold">Datapath</text>
+  <text x="60" y="892" font-size="15">PUT 1: RPC reserves a slot in the target pool.</text>
+  <text x="60" y="916" font-size="15">PUT 2: RDMA WRITE from GPU-node L1 into the slot; RPC commits it.</text>
+  <text x="60" y="940" font-size="15">PUT 3: the target store controller hands it to L2, which DMAs slot to NVMe.</text>
+  <text x="60" y="964" font-size="15">GET 1: lookup RPC locks the key in the pool (after an NVMe read into a slot).</text>
+  <text x="60" y="988" font-size="15">GET 2: RDMA READ from the slot into L1; unlock RPC frees it.</text>
+  <text x="60" y="1012" font-size="15">No CPU copy if target L2 uses O_DIRECT; DRAM traffic follows bytes in flight.</text>
+
+  <text x="820" y="864" font-size="18" font-weight="bold">Gaps to close</text>
+  <text x="820" y="892" font-size="15">Target lookup is L1-only (allowed_l2_memory_tags empty); add L2 prefetch.</text>
+  <text x="820" y="916" font-size="15">Target L2 prefetch must allow local tags only, or peers loop.</text>
+  <text x="820" y="940" font-size="15">Per-object cost: mooncake_te ~5.8 us (client fallback), raw_block ~56k obj/s.</text>
+  <text x="820" y="964" font-size="15">blkd L2 adapter and memfd hand-off: not built, blkd interface unverified.</text>
+  <text x="820" y="988" font-size="15">Measured: the network leg (L1 to target L1) at 359 Gb/s, 1 MiB, one IPU.</text>
+  <text x="820" y="1012" font-size="15">Not measured on this path: target L2, or target CPU and DRAM per GB/s.</text>
+</svg>
